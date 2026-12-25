@@ -129,6 +129,8 @@ wk.setup({})
 wk.add({
     { "<leader>b", group = "Buffers" },
     { "<leader>c", group = "Code" },
+    { "<leader>f", group = "Format" },
+    { "<leader>h", group = "Git hunks", mode = { "n", "v" } },
     { "<leader>l", group = "LSP / LazyGit" },
     { "<leader>r", group = "Rename" },
     { "<leader>s", group = "Search" },
@@ -139,3 +141,34 @@ wk.add({
 map("n", "<leader>?", function()
     wk.show({ global = false })
 end, { desc = "Buffer Local Keymaps" })
+
+-- Gitsigns
+local gitsigns = require("gitsigns")
+
+-- In diff mode keep the native ]c / [c motions
+map("n", "]c", function()
+    if vim.wo.diff then
+        vim.cmd.normal({ "]c", bang = true })
+    else
+        gitsigns.nav_hunk("next")
+    end
+end, { desc = "Next git hunk" })
+
+map("n", "[c", function()
+    if vim.wo.diff then
+        vim.cmd.normal({ "[c", bang = true })
+    else
+        gitsigns.nav_hunk("prev")
+    end
+end, { desc = "Previous git hunk" })
+
+map("n", "<leader>hp", gitsigns.preview_hunk, { desc = "Preview hunk" })
+map("n", "<leader>hr", gitsigns.reset_hunk, { desc = "Reset hunk" })
+map("v", "<leader>hr", function()
+    gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+end, { desc = "Reset selected lines" })
+map("n", "<leader>hs", gitsigns.stage_hunk, { desc = "Stage/unstage hunk" })
+map("n", "<leader>hb", function()
+    gitsigns.blame_line({ full = true })
+end, { desc = "Blame line" })
+map("n", "<leader>hB", gitsigns.blame, { desc = "Blame buffer" })
