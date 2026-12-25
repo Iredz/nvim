@@ -1,4 +1,18 @@
 require("configs.options")
+
+-- Must be registered before vim.pack.add() so it also runs on first install
+vim.api.nvim_create_autocmd("PackChanged", {
+    group = vim.api.nvim_create_augroup("treesitter_update", { clear = true }),
+    callback = function(ev)
+        if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+            if not ev.data.active then
+                vim.cmd.packadd("nvim-treesitter")
+            end
+            vim.cmd("TSUpdate")
+        end
+    end,
+})
+
 vim.pack.add({
     --  COLORSCHEMES --
     { src = "https://github.com/catppuccin/nvim" },
@@ -18,10 +32,7 @@ vim.pack.add({
         version = vim.version.range("1.*"),
     },
     { src = "https://github.com/rafamadriz/friendly-snippets" },
-    {
-        src = "https://github.com/nvim-treesitter/nvim-treesitter",
-        hooks = { post_install = "TSUpdate" },
-    },
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
     -- EDITOR --
     { src = "https://github.com/stevearc/oil.nvim" },
     { src = "https://github.com/saghen/blink.indent" },
@@ -38,10 +49,11 @@ vim.pack.add({
     { src = "https://github.com/aserowy/tmux.nvim" },
     { src = "https://github.com/catgoose/nvim-colorizer.lua" },
     { src = "https://github.com/nvim-tree/nvim-web-devicons" },
-    { src = "https://github.com/nvim-lualine/lualine.nvim" }
+    { src = "https://github.com/nvim-lualine/lualine.nvim" },
+    { src = "https://github.com/folke/which-key.nvim" }
 })
 
-vim.cmd.colorscheme("tokyonight-night")
+vim.cmd.colorscheme("rose-pine-main")
 
 require("colorizer").setup({
     options = { parsers = { css = true } },
@@ -134,6 +146,14 @@ require("mini.icons").setup()
 require("mini.bufremove").setup()
 require("mini.animate").setup()
 
+-- Only navigation is used; its keymaps live in configs/keymaps.lua
+require("tmux").setup({
+    copy_sync = { enable = false },
+    navigation = { enable_default_keybindings = false },
+    resize = { enable_default_keybindings = false },
+    swap = { enable_default_keybindings = false },
+})
+
 local ts_parsers = {
     "lua",
     "html",
@@ -162,9 +182,10 @@ local servers = {
     "pyright",
     "emmet_language_server",
     "jsonls",
-    "dockerls",
+    "docker_language_server",
     "tombi",
     "bashls",
+    "yamlls",
 }
 
 vim.lsp.enable(servers)
@@ -172,15 +193,20 @@ vim.lsp.enable(servers)
 require("conform").setup({
     formatters_by_ft = {
         lua = { "stylua" },
-        python = { "ruff", "blue", stop_after_first = true },
+        python = { "ruff_format", "blue", stop_after_first = true },
         rust = { "rustfmt", lsp_format = "fallback" },
         go = { "gofumpt", lsp_format = "fallback" },
         javascript = { "prettierd", "prettier", stop_after_first = true },
-        typescipt = { "prettierd", "prettier", stop_after_first = true },
+        javascriptreact = { "prettierd", "prettier", stop_after_first = true },
+        typescript = { "prettierd", "prettier", stop_after_first = true },
+        typescriptreact = { "prettierd", "prettier", stop_after_first = true },
         html = { "prettierd", "prettier", stop_after_first = true },
-        docker = { "dockerfmt" },
-        bash = { "beautysh" }
-    }
+        css = { "prettierd", "prettier", stop_after_first = true },
+        json = { "prettierd", "prettier", stop_after_first = true },
+        dockerfile = { "dockerfmt" },
+        sh = { "beautysh" },
+        bash = { "beautysh" },
+    },
 })
 
 require("blink-cmp").setup({

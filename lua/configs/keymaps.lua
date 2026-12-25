@@ -1,9 +1,10 @@
 local map = vim.keymap.set
 -- Navigation
-map("n", "<C-h>", "<C-w>h")
-map("n", "<C-j>", "<C-w>j")
-map("n", "<C-k>", "<C-w>k")
-map("n", "<C-l>", "<C-w>l")
+local tmux = require("tmux")
+map("n", "<C-h>", tmux.move_left, { desc = "Go to left window/pane" })
+map("n", "<C-j>", tmux.move_bottom, { desc = "Go to lower window/pane" })
+map("n", "<C-k>", tmux.move_top, { desc = "Go to upper window/pane" })
+map("n", "<C-l>", tmux.move_right, { desc = "Go to right window/pane" })
 
 -- Buffers
 map("n", "<S-h>", ":bp<CR>", { desc = "Switch to previous buffer" })
@@ -29,7 +30,9 @@ vim.keymap.set('n', '<Leader>bD', function()
 end, { desc = "Delete Buffer (Force)" })
 
 -- Format
-map("n", "<space>ff", vim.lsp.buf.format, { desc = "Buffer Format" })
+map("n", "<leader>ff", function()
+    require("conform").format({ lsp_format = "fallback" })
+end, { desc = "Buffer Format" })
 
 -- Snacks
 map("n", "<leader>sf", function()
@@ -55,10 +58,6 @@ end, { desc = "Search grep" })
 map("n", "<leader>sb", function()
     Snacks.picker.buffers()
 end, { desc = "Search buffers" })
-
-map("n", "<leader>lg", function()
-    Snacks.lazygit()
-end, { desc = "Toggle LazyGit" })
 
 map("n", "<leader>sc", function ()
     Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
@@ -122,3 +121,21 @@ end, { desc = 'Toggle Lazygit' })
 map('n', '<leader>vu', function()
     vim.pack.update()
 end, { desc = 'Update installed plugins' })
+
+-- Which-key
+local wk = require("which-key")
+wk.setup({})
+
+wk.add({
+    { "<leader>b", group = "Buffers" },
+    { "<leader>c", group = "Code" },
+    { "<leader>l", group = "LSP / LazyGit" },
+    { "<leader>r", group = "Rename" },
+    { "<leader>s", group = "Search" },
+    { "<leader>t", group = "Toggle" },
+    { "<leader>v", group = "Vim Pack" },
+})
+
+map("n", "<leader>?", function()
+    wk.show({ global = false })
+end, { desc = "Buffer Local Keymaps" })

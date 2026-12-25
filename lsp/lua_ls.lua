@@ -1,11 +1,11 @@
 ---@type vim.lsp.Config
 return {
-    cmd = { 'lua-langauge-server' },
+    cmd = { 'lua-language-server' },
     filetypes = { 'lua' },
     settings = {
         Lua = {
             diagnostics = {
-                globals = { 'vim' }
+                globals = { 'vim', 'Snacks' }
             },
             runtime = {
                 version = 'LuaJIT',

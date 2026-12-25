@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when searching (yanking) text",
   group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
   callback = function()
-    vim.highlight.on_yank({
+    vim.hl.hl_op({
       higroup = "IncSearch",
       timeout = 150,
     })
@@ -36,4 +36,13 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "help",
   command = "wincmd L"
+})
+
+
+-- Treesitter highlighting (pcall: not every filetype has a parser)
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("treesitter_highlight", { clear = true }),
+  callback = function()
+    pcall(vim.treesitter.start)
+  end,
 })
