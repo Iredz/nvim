@@ -89,10 +89,6 @@ vim.g.live_server = {
 }
 
 require("todo-comments").setup()
-require("tokyonight").setup()
-require("catppuccin").setup({
-    transparent_background = false,
-})
 
 require("snacks").setup({
     lazygit = {

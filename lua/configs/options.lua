@@ -31,9 +31,9 @@ vim.opt.laststatus = 3
 vim.opt.cmdheight = 1
 vim.opt.showmode = false
 vim.diagnostic.config({
+    severity_sort = true, -- Sort by severity
     virtual_text = {
         prefix = '●', -- Change the prefix (e.g., '●', '■', 'x')
         spacing = 4, -- Add spacing between code and virtual text
-        severity_sort = true, -- Sort by severity
     },
 })
