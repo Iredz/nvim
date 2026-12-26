@@ -48,12 +48,15 @@ vim.pack.add({
     { src = "https://forge.barrettruth.com/barrettruth/live-server.nvim" },
     { src = "https://github.com/aserowy/tmux.nvim" },
     { src = "https://github.com/catgoose/nvim-colorizer.lua" },
-    { src = "https://github.com/nvim-tree/nvim-web-devicons" },
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
     { src = "https://github.com/folke/which-key.nvim" }
 })
 
 vim.cmd.colorscheme("rose-pine-main")
+
+-- Icons: must be set up before the plugins that ask for nvim-web-devicons
+require("mini.icons").setup()
+MiniIcons.mock_nvim_web_devicons()
 
 require("colorizer").setup({
     options = { parsers = { css = true } },
