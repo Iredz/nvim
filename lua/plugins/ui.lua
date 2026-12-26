@@ -147,4 +147,23 @@ dashboard.section.buttons.val = {
     dashboard.button("q", "󰅚  Quit", "<cmd>qa<cr>"),
 }
 
+-- Hide the statusline and buffer tabs on the start screen
+local bars = vim.api.nvim_create_augroup("alpha_bars", { clear = true })
+vim.api.nvim_create_autocmd("User", {
+    group = bars,
+    pattern = "AlphaReady",
+    callback = function()
+        local laststatus, showtabline = vim.o.laststatus, vim.o.showtabline
+        vim.o.laststatus, vim.o.showtabline = 0, 0
+        vim.api.nvim_create_autocmd("User", {
+            group = bars,
+            pattern = "AlphaClosed",
+            once = true,
+            callback = function()
+                vim.o.laststatus, vim.o.showtabline = laststatus, showtabline
+            end,
+        })
+    end,
+})
+
 require("alpha").setup(dashboard.config)

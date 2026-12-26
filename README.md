@@ -40,6 +40,7 @@ On first start, `vim.pack` asks for confirmation before installing the plugins.
 | Keymap | Action |
 |---|---|
 | `<leader><space>` | Find files |
+| `<leader>sr` | Recent files |
 | `<leader>e` | File explorer (Oil) |
 | `<leader>ff` | Format |
 | `<leader>lg` | LazyGit |

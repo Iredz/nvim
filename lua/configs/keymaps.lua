@@ -39,6 +39,10 @@ map("n", "<leader>sf", function()
     Snacks.picker.files()
 end, { desc = "Search files" })
 
+map("n", "<leader>sr", function()
+    Snacks.picker.recent()
+end, { desc = "Search recent files" })
+
 map("n", "<leader><space>", function()
     Snacks.picker.smart()
 end, { desc = "Smart search files" })
