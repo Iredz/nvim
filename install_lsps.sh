@@ -29,6 +29,7 @@ pnpm add -g tree-sitter-cli
 
 # Go
 go install mvdan.cc/gofumpt@latest
+go install golang.org/x/tools/cmd/goimports@latest
 go install github.com/reteps/dockerfmt@latest
 go install golang.org/x/tools/gopls@latest
 go install github.com/docker/docker-language-server/cmd/docker-language-server@latest

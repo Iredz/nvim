@@ -3,7 +3,7 @@ require("conform").setup({
         lua = { "stylua" },
         python = { "ruff_format", "blue", stop_after_first = true },
         rust = { "rustfmt", lsp_format = "fallback" },
-        go = { "gofumpt", lsp_format = "fallback" },
+        go = { "goimports", "gofumpt", lsp_format = "fallback" },
         javascript = { "prettierd", "prettier", stop_after_first = true },
         javascriptreact = { "prettierd", "prettier", stop_after_first = true },
         typescript = { "prettierd", "prettier", stop_after_first = true },
