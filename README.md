@@ -27,7 +27,8 @@ En el primer arranque, `vim.pack` pide confirmación para instalar los plugins.
 
 | Ruta | Contenido |
 |---|---|
-| `init.lua` | Plugins y su configuración |
+| `init.lua` | Orden de carga |
+| `lua/plugins/` | Lista de plugins y su configuración |
 | `lua/configs/` | Opciones, atajos y autocomandos |
 | `lsp/` | Ajustes propios de servidores LSP |
 | `nvim-pack-lock.json` | Versiones de los plugins |
