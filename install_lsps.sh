@@ -1,10 +1,10 @@
 #!/bin/bash
-# Instala los servidores LSP, formateadores y herramientas que usa esta configuración.
-# Requisitos: ver README.md
+# Installs the LSP servers, formatters and tools used by this config.
+# Requirements: see README.md
 set -eo pipefail
 
 for cmd in curl mise node pip; do
-    command -v "$cmd" >/dev/null || { echo "Falta '$cmd' (ver README.md)" >&2; exit 1; }
+    command -v "$cmd" >/dev/null || { echo "Missing '$cmd' (see README.md)" >&2; exit 1; }
 done
 
 # pnpm
@@ -12,7 +12,7 @@ export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
 export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
 command -v pnpm >/dev/null || curl -fsSL https://get.pnpm.io/install.sh | sh -
 
-# Lenguajes y herramientas
+# Languages and tools
 mise use -g lua-language-server@latest rust@latest go@latest tmux@latest ripgrep@latest fd@latest lazygit@latest
 eval "$(mise env -s bash)"
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -21,7 +21,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 rustup component add rust-analyzer rustfmt
 cargo install stylua --features lua54
 
-# Node (typescript y yaml-language-server van fijados: versiones más nuevas fallan)
+# Node (typescript and yaml-language-server are pinned: newer versions fail)
 pnpm add -g typescript@5 typescript-language-server pyright bash-language-server vscode-langservers-extracted \
     @olrtg/emmet-language-server @fsouza/prettierd tombi yaml-language-server@1.25.0
 pnpm add -g prettier@3.9.6

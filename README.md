@@ -1,18 +1,18 @@
-# Configuración de Neovim
+# Neovim configuration
 
-Usa `vim.pack` para los plugins, con LSP, Treesitter, Conform y Snacks.
+Uses `vim.pack` for plugins, with LSP, Treesitter, Conform and Snacks.
 
-## Requisitos
+## Requirements
 
 - Neovim 0.13
-- `git` y `curl`
+- `git` and `curl`
 - [mise](https://mise.jdx.dev)
-- Node.js y `pip`
-- Un compilador de C (para los parsers de Treesitter)
-- Una [Nerd Font](https://www.nerdfonts.com) (para los iconos)
-- `wl-clipboard` (Wayland) o `xclip`/`xsel` (X11) para el portapapeles
+- Node.js and `pip`
+- A C compiler (for the Treesitter parsers)
+- A [Nerd Font](https://www.nerdfonts.com) (for the icons)
+- `wl-clipboard` (Wayland) or `xclip`/`xsel` (X11) for the clipboard
 
-## Instalación
+## Installation
 
 ```bash
 git clone git@github.com:Iredz/nvim.git ~/.config/nvim
@@ -21,26 +21,26 @@ cd ~/.config/nvim
 nvim
 ```
 
-En el primer arranque, `vim.pack` pide confirmación para instalar los plugins.
+On first start, `vim.pack` asks for confirmation before installing the plugins.
 
-## Estructura
+## Structure
 
-| Ruta | Contenido |
+| Path | Contents |
 |---|---|
-| `init.lua` | Orden de carga |
-| `lua/plugins/` | Lista de plugins y su configuración |
-| `lua/configs/` | Opciones, atajos y autocomandos |
-| `lsp/` | Ajustes propios de servidores LSP |
-| `nvim-pack-lock.json` | Versiones de los plugins |
+| `init.lua` | Load order |
+| `lua/plugins/` | Plugin list and plugin configuration |
+| `lua/configs/` | Options, keymaps and autocommands |
+| `lsp/` | Custom LSP server settings |
+| `nvim-pack-lock.json` | Plugin versions |
 
-## Uso
+## Usage
 
-`<leader>` es la barra espaciadora. Al pulsarla, which-key muestra los atajos.
+`<leader>` is the space bar. Press it and which-key shows the available keymaps.
 
-| Atajo | Acción |
+| Keymap | Action |
 |---|---|
-| `<leader><space>` | Buscar archivos |
-| `<leader>e` | Explorador de archivos (Oil) |
-| `<leader>ff` | Formatear |
+| `<leader><space>` | Find files |
+| `<leader>e` | File explorer (Oil) |
+| `<leader>ff` | Format |
 | `<leader>lg` | LazyGit |
-| `<leader>vu` | Actualizar plugins |
+| `<leader>vu` | Update plugins |
