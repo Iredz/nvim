@@ -5,7 +5,7 @@ return {
     settings = {
         Lua = {
             diagnostics = {
-                globals = { 'vim', 'Snacks' }
+                globals = { 'vim', 'Snacks', 'MiniIcons' }
             },
             runtime = {
                 version = 'LuaJIT',
