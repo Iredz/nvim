@@ -44,5 +44,6 @@ On first start, `vim.pack` asks for confirmation before installing the plugins.
 | `<leader>e` | File explorer (Oil) |
 | `<leader>ff` | Format |
 | `<leader>lg` | LazyGit |
+| `<leader>ks` | Start a local web server (`<leader>k` lists the rest) |
 | `<leader>sC` | Choose the colorscheme (remembered) |
 | `<leader>vu` | Update plugins |

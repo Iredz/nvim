@@ -135,6 +135,7 @@ wk.add({
     { "<leader>c", group = "Code" },
     { "<leader>f", group = "Format" },
     { "<leader>h", group = "Git hunks", mode = { "n", "v" } },
+    { "<leader>k", group = "KiteHost" },
     { "<leader>l", group = "LSP / LazyGit" },
     { "<leader>r", group = "Rename" },
     { "<leader>s", group = "Search" },
@@ -179,3 +180,12 @@ map("n", "<leader>hB", gitsigns.blame, { desc = "Blame buffer" })
 
 -- Colorscheme picker
 map("n", "<leader>sC", require("configs.theme").pick, { desc = "Choose colorscheme" })
+
+-- KiteHost
+map("n", "<leader>ks", "<cmd>KiteHost start<cr>", { desc = "Start server" })
+map("n", "<leader>ko", "<cmd>KiteHost open<cr>", { desc = "Open in browser" })
+map("n", "<leader>kr", "<cmd>KiteHost reload<cr>", { desc = "Reload browser" })
+map("n", "<leader>kt", "<cmd>KiteHost toggle-live<cr>", { desc = "Toggle live reload" })
+map("n", "<leader>ki", "<cmd>KiteHost status<cr>", { desc = "Server status" })
+map("n", "<leader>kS", "<cmd>KiteHost stop<cr>", { desc = "Stop a server" })
+map("n", "<leader>kA", "<cmd>KiteHost stop-all<cr>", { desc = "Stop all servers" })

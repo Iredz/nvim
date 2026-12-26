@@ -1,8 +1,3 @@
-vim.g.live_server = {
-    port = 8080,
-    browser = true,
-}
-
 require("todo-comments").setup()
 
 require("snacks").setup({
@@ -47,4 +42,11 @@ require("oil").setup({
     win_options = {
         winblend = 0,
     },
+})
+
+-- Local web server with live reload. It only listens on 127.0.0.1
+require("kitehost").setup({
+    default_port = 8000,
+    -- Over SSH there is no local browser to open (forward the port instead)
+    open_on_start = vim.env.SSH_CONNECTION == nil,
 })

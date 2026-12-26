@@ -42,7 +42,7 @@ vim.pack.add({
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/folke/todo-comments.nvim" },
     { src = "https://github.com/nvim-lua/plenary.nvim" },
-    { src = "https://forge.barrettruth.com/barrettruth/live-server.nvim" },
+    { src = "https://github.com/selimacerbas/kitehost.nvim" },
     { src = "https://github.com/aserowy/tmux.nvim" },
     { src = "https://github.com/catgoose/nvim-colorizer.lua" },
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
