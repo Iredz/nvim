@@ -46,18 +46,3 @@ vim.api.nvim_create_autocmd("FileType", {
     pcall(vim.treesitter.start)
   end,
 })
-
--- 2-space indentation for web files (a project's .editorconfig takes precedence)
-vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("web_indent", { clear = true }),
-  pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact", "html", "css", "json" },
-  callback = function(ev)
-    local ec = vim.b[ev.buf].editorconfig or {}
-    if ec.indent_size or ec.tab_width or ec.indent_style then
-      return
-    end
-    vim.bo[ev.buf].tabstop = 2
-    vim.bo[ev.buf].shiftwidth = 2
-    vim.bo[ev.buf].softtabstop = 2
-  end,
-})

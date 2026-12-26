@@ -12,6 +12,7 @@ local ts_parsers = {
     "vimdoc",
     "json",
     "bash",
+    "c",
 }
 
 require("nvim-treesitter").install(ts_parsers)

@@ -172,3 +172,6 @@ map("n", "<leader>hb", function()
     gitsigns.blame_line({ full = true })
 end, { desc = "Blame line" })
 map("n", "<leader>hB", gitsigns.blame, { desc = "Blame buffer" })
+
+-- Colorscheme picker
+map("n", "<leader>sC", require("configs.theme").pick, { desc = "Choose colorscheme" })

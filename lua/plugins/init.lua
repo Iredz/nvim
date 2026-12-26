@@ -46,11 +46,13 @@ vim.pack.add({
     { src = "https://github.com/aserowy/tmux.nvim" },
     { src = "https://github.com/catgoose/nvim-colorizer.lua" },
     { src = "https://github.com/nvim-lualine/lualine.nvim" },
+    { src = "https://github.com/akinsho/bufferline.nvim" },
+    { src = "https://github.com/goolord/alpha-nvim" },
     { src = "https://github.com/folke/which-key.nvim" }
 })
 
 -- Theme and icons go here because every module in this folder may depend on them
-vim.cmd.colorscheme("rose-pine-main")
+require("configs.theme").load()
 
 -- Icons: must be set up before the plugins that ask for nvim-web-devicons
 require("mini.icons").setup()

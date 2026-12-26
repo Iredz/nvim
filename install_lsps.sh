@@ -13,7 +13,8 @@ export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
 command -v pnpm >/dev/null || curl -fsSL https://get.pnpm.io/install.sh | sh -
 
 # Languages and tools
-mise use -g lua-language-server@latest rust@latest go@latest tmux@latest ripgrep@latest fd@latest lazygit@latest
+mise use -g lua-language-server@latest rust@latest go@latest tmux@latest ripgrep@latest fd@latest lazygit@latest \
+    github:clangd/clangd@latest conda:clang-format@latest
 eval "$(mise env -s bash)"
 export PATH="$HOME/.cargo/bin:$PATH"
 

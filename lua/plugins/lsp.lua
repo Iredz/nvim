@@ -12,6 +12,7 @@ local servers = {
     "tombi",
     "bashls",
     "yamlls",
+    "clangd",
 }
 
 vim.lsp.enable(servers)

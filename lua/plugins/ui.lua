@@ -2,38 +2,43 @@ require("colorizer").setup({
     options = { parsers = { css = true } },
 })
 
--- Statusline: side stripe in the mode color (colors from rose-pine)
-local colors = {
-    text = "#e0def4",
-    muted = "#908caa",
-    surface = "#26233a",
-    rose = "#ebbcba",
-    foam = "#9ccfd8",
-    iris = "#c4a7e7",
-    gold = "#f6c177",
-    love = "#eb6f92",
-    pine = "#31748f",
+-- Statusline: side stripe in the mode color, following the active colorscheme
+local mode_names = {
+    n = "normal",
+    i = "insert",
+    v = "visual",
+    V = "visual",
+    ["\22"] = "visual", -- visual block
+    R = "replace",
+    c = "command",
+    t = "terminal",
 }
+local mode_colors = {}
 
-local mode_colors = {
-    n = colors.rose,
-    i = colors.foam,
-    v = colors.iris,
-    V = colors.iris,
-    ["\22"] = colors.iris, -- visual block
-    R = colors.pine,
-    c = colors.love,
-    t = colors.gold,
-}
-
-local function mode_color()
-    return { fg = mode_colors[vim.fn.mode()] or colors.rose, gui = "bold" }
+-- lualine calls this again on every ColorScheme change
+local function theme()
+    local auto = require("lualine.utils.loader").load_theme("auto")
+    local base = auto.normal.c or auto.normal.a
+    local section = { fg = base.fg, bg = base.bg }
+    local result = {}
+    for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "terminal", "inactive" }) do
+        local a = (auto[mode] or auto.normal).a or auto.normal.a
+        mode_colors[mode] = a.bg
+        result[mode] = { a = section, b = section, c = section, x = section, y = section, z = section }
+    end
+    return result
 end
 
-local section = { fg = colors.text, bg = colors.surface }
-local theme = {}
-for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "terminal", "inactive" }) do
-    theme[mode] = { a = section, b = section, c = section, x = section, y = section, z = section }
+local function mode_color()
+    return { fg = mode_colors[mode_names[vim.fn.mode()] or "normal"], gui = "bold" }
+end
+
+-- Takes the text color from a highlight group of the active colorscheme
+local function fg_of(group, gui)
+    return function()
+        local fg = vim.api.nvim_get_hl(0, { name = group, link = false }).fg
+        return { fg = fg and string.format("#%06x", fg), gui = gui }
+    end
 end
 
 require("lualine").setup({
@@ -68,9 +73,9 @@ require("lualine").setup({
                     return clients[1] and clients[1].name or "No LSP"
                 end,
                 icon = "",
-                color = { fg = colors.muted, gui = "bold" },
+                color = fg_of("Comment", "bold"),
             },
-            { "filetype", colored = false, color = { fg = colors.iris } },
+            { "filetype", colored = false, color = fg_of("Function") },
         },
         lualine_y = { "progress" },
         lualine_z = { "location" },
@@ -95,3 +100,51 @@ require("fidget").setup({
 })
 
 require("mini.animate").setup()
+
+-- Buffer tabs with LSP diagnostic indicators (colors follow the colorscheme)
+local function close_buffer(bufnr)
+    require("mini.bufremove").delete(bufnr, false)
+end
+
+require("bufferline").setup({
+    options = {
+        diagnostics = "nvim_lsp",
+        diagnostics_indicator = function(_, _, counts)
+            local icons = { error = "󰅚 ", warning = "󰀪 ", info = "󰋽 ", hint = "󰌶 " }
+            local result = {}
+            for _, level in ipairs({ "error", "warning", "info", "hint" }) do
+                if counts[level] then
+                    table.insert(result, icons[level] .. counts[level])
+                end
+            end
+            return " " .. table.concat(result, " ")
+        end,
+        close_command = close_buffer,
+        right_mouse_command = close_buffer,
+    },
+})
+
+-- Start screen (alpha with its "dashboard" theme)
+local dashboard = require("alpha.themes.dashboard")
+
+dashboard.section.header.val = {
+    "███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗",
+    "████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║",
+    "██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║",
+    "██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+    "██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║",
+    "╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
+}
+
+dashboard.section.buttons.val = {
+    dashboard.button("n", "󰝒  New file", "<cmd>enew<cr>"),
+    dashboard.button("f", "󰱼  Find file", "<cmd>lua Snacks.picker.files()<cr>"),
+    dashboard.button("r", "󰄉  Recent files", "<cmd>lua Snacks.picker.recent()<cr>"),
+    dashboard.button("g", "󰊄  Search text", "<cmd>lua Snacks.picker.grep()<cr>"),
+    dashboard.button("c", "󰒓  Config", "<cmd>lua Snacks.picker.files({ cwd = vim.fn.stdpath('config') })<cr>"),
+    dashboard.button("t", "󰏘  Colorscheme", "<cmd>lua require('configs.theme').pick()<cr>"),
+    dashboard.button("u", "󰚰  Update plugins", "<cmd>lua vim.pack.update()<cr>"),
+    dashboard.button("q", "󰅚  Quit", "<cmd>qa<cr>"),
+}
+
+require("alpha").setup(dashboard.config)
